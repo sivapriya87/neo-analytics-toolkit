@@ -1,0 +1,282 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    background: #0b0f19;
+    color: #e5e7eb;
+}
+
+/* =========================
+   SIDEBAR (PRO LEVEL DASHBOARD STYLE)
+========================= */
+
+.sidebar {
+    width: 260px;
+    background: #0f172a;
+    padding: 25px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    position: fixed;
+    height: 100vh;
+}
+
+.sidebar h2 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #00f5ff;
+}
+
+.sidebar p {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* =========================
+   MAIN CONTENT AREA
+========================= */
+
+.main {
+    margin-left: 260px;
+    padding: 30px;
+    width: calc(100% - 260px);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+
+    background: linear-gradient(90deg, #00f5ff, #7c3aed, #ff00ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+header p {
+    color: #94a3b8;
+    margin-top: 8px;
+}
+
+/* =========================
+   GRID DASHBOARD
+========================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   CARDS (PRO GLASS STYLE)
+========================= */
+
+.card {
+    background: rgba(17, 25, 40, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+
+    padding: 20px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(0,245,255,0.08);
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-card h2 {
+    font-size: 2.2rem;
+    color: #00f5ff;
+}
+
+.stat-card p {
+    color: #94a3b8;
+}
+
+/* =========================
+   SECTION TITLES
+========================= */
+
+.card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: #e2e8f0;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input[type="file"],
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+
+    background: #0f172a;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+
+    margin: 10px 0;
+    outline: none;
+}
+
+input:hover,
+select:hover {
+    border-color: #00f5ff;
+}
+
+/* =========================
+   BUTTONS (PRO UI)
+========================= */
+
+button {
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+
+    font-weight: 600;
+    color: white;
+
+    background: linear-gradient(135deg, #00f5ff, #7c3aed);
+
+    transition: all 0.2s ease;
+
+    box-shadow: 0 8px 20px rgba(0,245,255,0.15);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0,245,255,0.25);
+}
+
+/* =========================
+   OUTPUT AREA
+========================= */
+
+#datasetInfo,
+#statisticsResult,
+#missingResult,
+#insightsResult,
+#reportResult {
+    margin-top: 12px;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+/* =========================
+   TABLES
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table th {
+    background: rgba(0,245,255,0.08);
+    color: #00f5ff;
+    padding: 10px;
+}
+
+table td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* =========================
+   CANVAS CHART
+========================= */
+
+canvas {
+    margin-top: 15px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+/* =========================
+   LOADING STATE (IMPORTANT FOR PRO UI)
+========================= */
+
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.loading::after {
+    content: "Processing...";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #00f5ff;
+    font-weight: bold;
+}
+
+/* =========================
+   SMALL TAGS
+========================= */
+
+.highlight {
+    color: #00f5ff;
+    font-weight: bold;
+}
+
+.success {
+    color: #22c55e;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+}
